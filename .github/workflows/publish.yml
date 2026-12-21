@@ -1,7 +1,6 @@
 name: Publish to PyPI
 
-# Runs automatically when a GitHub release is published. To publish an existing release
-# (e.g. v1.2.0), open Actions -> "Publish to PyPI" -> "Run workflow" and enter its tag.
+# New release
 on:
   release:
     types: [published]

@@ -1,7 +1,7 @@
 """
 Tutorial 4: forces under finite sampling (~30 s).
 
-    pip install "ase_quantum_vqe[pennylane,aer]"
+    pip install "ase-quantum-vqe[pennylane,aer] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
     python 04_shot_noise.py
 """
 # --8<-- [start:imports]

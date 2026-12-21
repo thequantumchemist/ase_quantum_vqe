@@ -1,7 +1,7 @@
 """
 Tutorial 6: running on IBM Quantum hardware, tested locally with a fake backend (~20 s).
 
-    pip install "ase_quantum_vqe[aer]"
+    pip install "ase-quantum-vqe[aer] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
     python 06_ibm_quantum.py
 """
 # --8<-- [start:imports]

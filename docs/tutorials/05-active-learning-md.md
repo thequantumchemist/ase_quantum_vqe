@@ -34,7 +34,7 @@ predicted forces are exact derivatives of its predicted energy, and it reports a
 !!! warning "Control the forces, not only the energies"
     A surrogate trained on energies and selected by energy uncertainty alone can predict energies to
     within meV but forces with errors of several eV/Å. These errors pump energy into the system and drive
-    it into unphysical configurations (Figure 4 of the paper). Always set `accuracy_f`.
+    it into unphysical configurations (Figure 2 of the paper). Always set `accuracy_f`.
 
 ## Step 3: Run the dynamics
 

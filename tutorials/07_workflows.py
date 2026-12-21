@@ -1,7 +1,7 @@
 """
 Tutorial 7: optimization, vibrations and JEDI strain analysis of H3+ with analytic VQE forces (~2 min).
 
-    pip install "ase_quantum_vqe[pennylane,jedi]"
+    pip install "ase-quantum-vqe[pennylane,jedi] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
     python 07_workflows.py
 """
 # --8<-- [start:imports]

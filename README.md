@@ -1,11 +1,11 @@
-# ase_quantum_vqe — VQE energies, forces, and dipoles in ASE
+# ase-quantum-vqe — VQE energies, forces, and dipoles in ASE
 
 ASE calculators that make energies, forces, and dipole moments from the variational quantum eigensolver
 (ADAPT-VQE) available in the [Atomic Simulation Environment](https://wiki.fysik.dtu.dk/ase/).
 Existing ASE scripts for geometry optimization, minima hopping, vibrational and IR analysis, JEDI strain
 analysis, and molecular dynamics run on VQE by changing one line.
 
-![ase_quantum_vqe](docs/assets/banner.png)
+![ase-quantum-vqe](docs/assets/banner.png)
 
 **Documentation, tutorials and manual: https://thequantumchemist.github.io/ase_quantum_vqe/**
 
@@ -16,9 +16,10 @@ analysis, and molecular dynamics run on VQE by changing one line.
 | `PySCFCalculator` | `ase_quantum_vqe.utils.pyscf` | finite differences or analytic | classical reference (HF, CCSD, FCI) in the same active space |
 | `DistanceGPR` | `ase_quantum_vqe.surrogates` | exact derivative of the surrogate energy | force-trained Gaussian process for FALCON active learning |
 
-The code accompanies the article *Variational Quantum Forces in Atomistic Simulation Workflows: Analytic
-Gradients, Measurement Noise, and Force-Controlled Active Learning* (W. Dononelli, submitted to J. Chem. Inf.
-Model.; preprint arXiv:2602.02695). All scripts and data for its figures and tables are in [`paper/`](paper/).
+The package is installed as `ase-quantum-vqe` and imported as `ase_quantum_vqe`. It accompanies the
+Application Note *ase-quantum-vqe: Variational Quantum Eigensolver Forces for Atomistic Simulation Workflows*
+(W. Dononelli, submitted to J. Chem. Inf. Model.; earlier version: preprint arXiv:2602.02695). All scripts and
+data for its figures and tables, including the Supporting Information, are in [`paper/`](paper/).
 
 ---
 
@@ -30,7 +31,15 @@ PySCF is most reliable from conda; a fresh environment avoids conflicts with old
     conda create -n ase-vqe python=3.12
     conda activate ase-vqe
     conda install -c conda-forge pyscf
-    pip install "ase_quantum_vqe[all] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
+    pip install "ase-quantum-vqe[all] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git@v1.2.0"
+
+Drop `@v1.2.0` to install the latest development version. In Python, the package is imported with an
+underscore:
+
+```python
+import ase_quantum_vqe
+from ase_quantum_vqe.pennylane_calculator import PennyLaneAdaptVQECalculator
+```
 
 Or from a clone, with only the parts you need:
 
@@ -42,7 +51,17 @@ Or from a clone, with only the parts you need:
     pip install -e ".[falcon]"    # + FALCON active learning (pins ASE <= 3.26)
     pip install -e ".[all]"       # everything, including JEDI, matplotlib, pytest
 
-The exact versions used for the paper are listed in `requirements.txt`. Check the installation with
+The versions used for the paper are listed in `requirements.txt`. `requirements-lock.txt` pins every
+package of a tested environment (Python 3.12):
+
+    pip install -r requirements-lock.txt
+    pip install --no-deps -e .
+
+**Platforms.** Tested on Linux with Python 3.12 and 3.13 (GitHub Actions). macOS should work, because all
+dependencies provide macOS wheels, but is not tested. On Windows, use WSL, because PySCF does not support
+Windows natively.
+
+Check the installation with
 
     pytest -q tests
 
@@ -120,6 +139,18 @@ very wrong forces, which heats the system; train on forces and set a force thres
 
 ---
 
+## Changes in version 1.2.0
+
+* Distribution name `ase-quantum-vqe` (install with `pip install "ase-quantum-vqe[...] @ git+..."`); the
+  import name `ase_quantum_vqe` is unchanged, so existing scripts keep working.
+* Python 3.13 supported and tested (the `[aer]` extra uses qiskit-aer 0.16 or 0.17 there, because 0.15 has
+  no wheels for Python 3.13).
+* `requirements-lock.txt` with every dependency pinned; CI tests Python 3.12, 3.13, and the locked versions.
+* `paper/`: H₃⁺ MD validation (exact FCI versus FALCON with VQE forces, 10 × 10 ps per setting),
+  timings of MD driven directly by VQE, control runs for the H₂ surrogate, and the archived data of all of
+  them. The analysis scripts read the archived runs, so every MD table and figure can be regenerated
+  without new calculations.
+
 ## Changes in version 1.1.0
 
 * New PennyLane backend with analytic forces; ADAPT-VQE now re-optimizes all parameters after each added
@@ -136,7 +167,20 @@ very wrong forces, which heats the system; train on forces and set a force thres
 
 ## Citation
 
-See `CITATION.cff`. Please cite the article and the software release (Zenodo DOI in `CITATION.cff`).
+See `CITATION.cff`. Please cite the article and the software release (Zenodo DOI in `CITATION.cff`), and in addition the preprint:
+
+W. Dononelli, *Integration of Variational Quantum Algorithms into Atomistic Simulation Workflows*, arXiv:2602.02695 (2026). https://arxiv.org/abs/2602.02695
+
+```bibtex
+@misc{dononelli2026integration,
+  author        = {Dononelli, Wilke},
+  title         = {Integration of Variational Quantum Algorithms into Atomistic Simulation Workflows},
+  year          = {2026},
+  eprint        = {2602.02695},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2602.02695}
+}
+```
 
 ## License
 

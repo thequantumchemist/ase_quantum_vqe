@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the article and the software release."
-title: "ase_quantum_vqe: ASE calculators for variational quantum eigensolver energies, forces, and dipole moments"
-version: 1.1.0
-date-released: 2026-11-02
+message: "If you use this software, please cite the preprint and the software release."
+title: "ase-quantum-vqe: ASE calculators for variational quantum eigensolver energies, forces, and dipole moments"
+version: 1.2.0
+date-released: 2026-12-21    # set to the date of the v1.2.0 release
 license: GPL-3.0
 repository-code: "https://github.com/thequantumchemist/ase_quantum_vqe"
 authors:
@@ -12,13 +12,17 @@ authors:
     email: wido@uni-bremen.de
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.23897779"    # replace with the Zenodo DOI of the release
+    value: "10.5281/zenodo.23897779"    # Zenodo DOI; replace with the DOI of the v1.2.0 release
 preferred-citation:
   type: article
-  title: "Variational Quantum Forces in Atomistic Simulation Workflows: Analytic Gradients, Measurement Noise, and Force-Controlled Active Learning"
+  title: "Integration of Variational Quantum Algorithms into Atomistic Simulation Workflows"
   authors:
     - family-names: Dononelli
       given-names: Wilke
-  journal: "Journal of Chemical Information and Modeling"
+      affiliation: "University of Bremen"
+  journal: "arXiv preprint"
   year: 2026
-  notes: "submitted; preprint arXiv:2602.02695"
+  identifiers:
+    - type: other
+      value: "arXiv:2602.02695"
+  url: "https://arxiv.org/abs/2602.02695"

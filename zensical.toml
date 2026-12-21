@@ -1,12 +1,12 @@
 [project]
-site_name = "ase_quantum_vqe"
+site_name = "ase-quantum-vqe"
 site_description = "VQE energies, forces and dipole moments for any ASE workflow (Qiskit and PennyLane)"
 site_author = "Wilke Dononelli"
 site_url = "https://thequantumchemist.github.io/ase_quantum_vqe/"
 repo_url = "https://github.com/thequantumchemist/ase_quantum_vqe"
 repo_name = "thequantumchemist/ase_quantum_vqe"
 edit_uri = "edit/main/docs/"
-copyright = "ase_quantum_vqe is licensed under the GPL-3.0 License"
+copyright = "ase-quantum-vqe is licensed under the GPL-3.0 License"
 nav = [
   { "Home" = "index.md" },
   { "Installation" = "install.md" },

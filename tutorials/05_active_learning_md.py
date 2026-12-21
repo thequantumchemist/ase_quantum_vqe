@@ -1,7 +1,7 @@
 """
 Tutorial 5: molecular dynamics with VQE forces and FALCON active learning (~30 s).
 
-    pip install "ase_quantum_vqe[pennylane,falcon]"
+    pip install "ase-quantum-vqe[pennylane,falcon] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
     python 05_active_learning_md.py
 """
 # --8<-- [start:imports]

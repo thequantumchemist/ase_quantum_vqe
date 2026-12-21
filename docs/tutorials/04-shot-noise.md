@@ -45,6 +45,6 @@ With `force_shots`, the parameters are converged exactly and only the force esti
 estimate is unbiased and its spread shrinks roughly with the inverse square root of the number of shots
 (ten samples per row, so the spreads are themselves uncertain). Finite-difference forces divide the noise
 of two energies by the step 2δ; for the same accuracy they need several orders of magnitude more shots
-(see Figure 2 of the paper).
+(see Figure S2 of the paper's Supporting Information).
 
 ![Force noise versus number of shots](../assets/figures/noise_forces.png)

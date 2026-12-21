@@ -10,4 +10,4 @@ DistanceGPR                  (ase_quantum_vqe.surrogates.distance_gpr) force-tra
 The backends are imported from their submodules so that Qiskit and PennyLane stay optional
 dependencies of each other.
 """
-__version__ = "1.1.0"
+__version__ = "1.2.0"

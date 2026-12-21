@@ -68,10 +68,10 @@ scheme [FALCON](https://github.com/thequantumchemist/falcon).
 
 ## Citation
 
-If you use `ase_quantum_vqe`, please cite the article and the software release:
+If you use `ase-quantum-vqe`, please cite the article and the software release:
 
-W. Dononelli, *Variational Quantum Forces in Atomistic Simulation Workflows: Analytic Gradients,
-Measurement Noise, and Force-Controlled Active Learning*, submitted to J. Chem. Inf. Model.
-(preprint [arXiv:2602.02695](https://arxiv.org/abs/2602.02695)).
+W. Dononelli, *ase-quantum-vqe: Variational Quantum Eigensolver Forces for Atomistic Simulation
+Workflows*, submitted to J. Chem. Inf. Model. (earlier version: preprint
+[arXiv:2602.02695](https://arxiv.org/abs/2602.02695)).
 
 The software DOI is listed in `CITATION.cff` in the repository.

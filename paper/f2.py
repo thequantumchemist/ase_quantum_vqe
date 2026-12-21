@@ -1,7 +1,7 @@
 """F2 (STO-3G) in a (2e, 2o) frozen-core active space: CCSD (= FCI here) vs fixed UCCSD vs ADAPT-VQE.
 
-Paper: Results, F2 paragraph. Eight doubly occupied orbitals are frozen (coreorb=8), leaving the
-sigma_g / sigma_u* pair with two electrons (4 qubits). In this space UCCSD is exact, so fixed UCCSD
+Paper: Supporting Information, Section S2.3 and Table S4. Eight doubly occupied orbitals are frozen (coreorb=8), leaving
+one component of the pi_g* HOMO and the sigma_u* LUMO with two electrons (4 qubits). In this space UCCSD is exact, so fixed UCCSD
 and ADAPT-VQE must reproduce the CCSD frequency (1673 cm-1).  Runtime: a few minutes.
 """
 import warnings

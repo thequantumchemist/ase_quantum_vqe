@@ -1,6 +1,6 @@
 """BeH2 (STO-3G, Be 1s frozen): ADAPT-VQE harmonic frequencies at a tightly converged geometry.
 
-Paper: Results, BeH2 table. Linear BeH2 has four modes (doubly degenerate bend, symmetric and
+Paper: Table 2 and Table S2 (ADAPT-VQE). Linear BeH2 has four modes (doubly degenerate bend, symmetric and
 antisymmetric stretch); all four are printed so that the splitting of the bend can be reported.
 Reference values (FCI/CCSD in the same active space): beh2_reference.py.
 Runtime: hours on a workstation (12 qubits, 6N+1 VQE solves per force call).

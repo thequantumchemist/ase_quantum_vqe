@@ -1,6 +1,6 @@
 """H2 (STO-3G) with the PennyLane backend and analytic forces: geometry, energy, frequency.
 
-Paper: Results, H2 validation ("The PennyLane backend with analytic forces gives 0.735 A,
+Paper: Table 2, H2 validation ("The PennyLane backend with analytic forces gives 0.735 A,
 -30.948 eV, and 5001 cm-1").  Runtime: < 1 min.
 """
 from ase.build import molecule

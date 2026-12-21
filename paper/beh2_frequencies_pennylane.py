@@ -1,6 +1,6 @@
 """BeH2 (STO-3G, Be 1s frozen): harmonic frequencies with the PennyLane backend (analytic forces).
 
-Paper: Results, BeH2 table (optional PennyLane row). The ADAPT operator selection is done once at the
+Paper: optional PennyLane values for Table S2 (not reported). The ADAPT operator selection is done once at the
 first geometry and reused for all later geometries (use_ADAPT_memory=True), so the first force call
 dominates the cost. 'lightning.qubit' speeds up the VQE optimization; the nuclear gradient is always
 evaluated by backpropagation on 'default.qubit'.

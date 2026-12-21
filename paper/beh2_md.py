@@ -1,6 +1,6 @@
 """BeH2 Langevin MD at 300 K with Qiskit ADAPT-VQE forces and FALCON (energy criterion).
 
-Paper: Results, BeH2 trajectory (Figure 5). This is the setting used for the published run:
+Earlier version of the paper (preprint arXiv:2602.02695), BeH2 trajectory; not in the Application Note. This is the setting used for the published run:
 restart from start.traj with initial training data train.traj (put both files next to this
 script). If they are missing, the script creates them: it optimizes BeH2 with VQE, uses the
 optimization frames as training data, and draws Maxwell-Boltzmann velocities at 300 K.

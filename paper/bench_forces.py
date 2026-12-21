@@ -1,4 +1,4 @@
-# Paper: Table 3 (force accuracy and cost, Qiskit finite differences vs PennyLane analytic). Runtime: ~2 min (one core).
+# Paper: Table 2 and Table S5 (force accuracy and cost, Qiskit finite differences vs PennyLane analytic). Runtime: ~2 min (one core).
 """Benchmark: force accuracy and cost of the two ASE calculators against FCI (STO-3G).
 
 Qiskit backend: central finite differences of ADAPT-VQE energies.

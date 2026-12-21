@@ -1,4 +1,4 @@
-# Paper: Results, BeH2 table (FCI and CCSD rows). Runtime: < 1 min.
+# Paper: Table 2 and Table S2 (FCI and CCSD rows). Runtime: < 1 min.
 """BeH2 STO-3G, one frozen core orbital: FCI (= CASCI(4e,6o)) and CCSD optimized geometry and harmonic frequencies."""
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np

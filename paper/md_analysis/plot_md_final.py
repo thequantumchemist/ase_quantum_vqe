@@ -1,4 +1,4 @@
-"""Paper: Figure 4 (single-column). Exact vs FALCON-predicted energy and force along two H2 trajectories,
+"""Paper: Figure 2 (single-column). Exact vs FALCON-predicted energy and force along two H2 trajectories,
 with the steps at which VQE was called (markers in the run color with black edge, on top of the lines). Usage: python plot_md_onecol.py [zoom_start=4072]"""
 import sys
 import numpy as np

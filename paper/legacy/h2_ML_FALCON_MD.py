@@ -1,4 +1,4 @@
-# Paper: Supporting Information, Figure S1 (original setup: Qiskit backend, default AGOX GPR on energies,
+# Paper: Supporting Information, Figure S3 (original setup: Qiskit backend, default AGOX GPR on energies,
 # energy-uncertainty criterion only). Kept for reproducibility; see md_analysis/ for the revised workflow.
 # ---------------------------------------------------------------------
 # Imports
@@ -156,5 +156,5 @@ dyn.attach(traj.write)
 # 8. Run the on-the-fly molecular dynamics simulation
 # ---------------------------------------------------------------------
 
-# Run MD for 5000 time steps
-dyn.run(5000)
+# Run MD for 200 000 time steps (100 ps), as in Figure S1
+dyn.run(200000)

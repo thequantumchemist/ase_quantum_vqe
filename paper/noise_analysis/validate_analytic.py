@@ -1,4 +1,4 @@
-# Paper: validation of the exact analytic-force variance against direct qiskit-aer sampling.
+# Paper: Supporting Information, Section S4.3: validation of the exact analytic-force variance against direct qiskit-aer sampling.
 """Validate the exact analytic-force variance against direct qiskit-aer sampling (H3+, largest component)."""
 import warnings; warnings.filterwarnings("ignore")
 import numpy as onp

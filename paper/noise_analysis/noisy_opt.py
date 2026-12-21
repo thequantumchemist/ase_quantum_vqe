@@ -1,4 +1,4 @@
-# Paper: Table 6 (geometry optimization with sampled analytic forces). Runtime: H2 ~5 min, H3+ ~2 min per run.
+# Paper: Table S8 (geometry optimization with sampled analytic forces). Runtime: H2 ~5 min, H3+ ~2 min per run.
 """Geometry optimization with sampled analytic VQE forces (PennyLane backend, force_shots).
 
 Circuit parameters are converged exactly at every step; only the forces are sampled. For each shot

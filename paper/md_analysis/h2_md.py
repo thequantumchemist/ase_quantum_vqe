@@ -1,6 +1,6 @@
 """H2 Langevin MD at 600 K with FALCON active learning or exact forces, with full diagnostics.
 
-Paper: Figure 4 and Table 7 (see run_md_table.sh for the exact commands).
+Paper: Figure 2, Table 3 (H2 rows), Tables S9 and S10 (see run_md_table.sh for the exact commands).
 
 MODE=falcon : FALCON on-the-fly learning, reference = REF (pennylane | qiskit | fci)
 MODE=direct : Langevin MD driven directly by the exact FCI forces (reference trajectory)
@@ -26,6 +26,7 @@ ACC_F = float(os.environ.get("ACC_F", "inf"))
 MODEL = os.environ.get("MODEL", "agox")
 TRAIN_START = int(os.environ.get("TRAIN_START", 50))
 TRAIN_LOG = os.environ.get("TRAIN_LOG", "1") == "1"
+GP_FORCES = os.environ.get("GP_FORCES", "1") == "1"   # DistanceGPR: train on energies and forces (1) or energies only (0)
 
 
 class FCICalc(Calculator):
@@ -95,7 +96,7 @@ if MODE == "falcon":
     NCALLS[0] = 0
     if MODEL == "distance":
         from ase_quantum_vqe.surrogates import DistanceGPR
-        model = DistanceGPR(use_forces=True)
+        model = DistanceGPR(use_forces=GP_FORCES)
     else:
         model = GPR(h2)
     h2.calc = FALCON(model=model, calc=ref, train_start=TRAIN_START, train_log=TRAIN_LOG, training_data=read(f"{OUT}_opt.traj@0:"),
@@ -134,7 +135,7 @@ fx = [oracle.dEdr(r) for r in log["r"]]     # bond-projected force on atom 1 = -
 fx = [-g for g in fx]
 log["epot_exact"] = ex; log["fz_exact"] = fx; del log["pos"]
 log.update(mode=MODE, ref=REF, seed=SEED, steps=STEPS, wall_s=wall, ref_calls=NCALLS[0],
-           settings=dict(T=T, dt_fs=DT, friction=FRICTION, accuracy_e=EPS, accuracy_f=ACC_F, train_start=TRAIN_START, train_log=TRAIN_LOG, model=MODEL))
+           settings=dict(T=T, dt_fs=DT, friction=FRICTION, accuracy_e=EPS, accuracy_f=ACC_F, train_start=TRAIN_START, train_log=TRAIN_LOG, model=MODEL, gp_forces=GP_FORCES))
 json.dump(log, open(f"{OUT}.json", "w"))
 err = np.array(log["epot"]) - np.array(ex)
 ferr = np.abs(np.array(log["fz"]) - np.array(fx))

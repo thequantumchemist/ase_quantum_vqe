@@ -1,5 +1,5 @@
-# Paper: Supporting Information, Section S3 (sampled validation of Figure 2). Runtime: about 45 min on one core.
-"""Sampled RMS force errors of H2 (r = 0.80 A) with qiskit-aer, to validate the exact curves of Figure 2.
+# Paper: Supporting Information, Section S4.3 and Table S7 (sampled validation of Figure S2). Runtime: about 45 min on one core.
+"""Sampled RMS force errors of H2 (r = 0.80 A) with qiskit-aer, to validate the exact curves of Figure S2.
 
 Converged states (exact simulation) are measured with a finite number of shots per measurement setting
 (qubit-wise commuting groups, as in the variance formula). Every circuit gets its own random seed.

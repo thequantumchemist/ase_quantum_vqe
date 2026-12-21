@@ -1,4 +1,4 @@
-"""Paper: validation of the exact finite-difference force variance against direct qiskit-aer sampling,
+"""Paper: Supporting Information, Section S4.3: validation of the exact finite-difference force variance against direct qiskit-aer sampling,
 and the shared-seed check (qiskit-aer reuses one seed for identical circuits in a batch)."""
 import warnings; warnings.filterwarnings("ignore")
 import numpy as onp

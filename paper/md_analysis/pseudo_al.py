@@ -1,4 +1,4 @@
-"""Paper: Results, MD section (offline test of surrogate settings on exact trajectories).
+"""Not used in the paper (offline test of surrogate settings on exact trajectories).
 
 Pseudo active learning: replay saved exact-force H2 trajectories (bond length per step) and decide,
 frame by frame, whether the surrogate would have requested a VQE (= exact) calculation."""

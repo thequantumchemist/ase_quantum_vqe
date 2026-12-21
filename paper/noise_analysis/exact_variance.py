@@ -1,4 +1,4 @@
-# Paper: Table 5 and Figure 2 (exact sampling statistics of the force estimators). Runtime: ~3 min.
+# Paper: Table S6 and Figure S2 (exact sampling statistics of the force estimators). Runtime: ~3 min.
 """Exact sampling statistics of VQE force estimators (no sampling needed).
 
 For a converged state |psi>, measuring a qubit-wise-commuting (QWC) group g of Pauli terms with s shots

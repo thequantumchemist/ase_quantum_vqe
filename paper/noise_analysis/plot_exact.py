@@ -1,4 +1,4 @@
-"""Paper: Figure 2 (single-column). Expected RMS force error from the exact sampling variances (lines) and
+"""Paper: Supporting Information, Figure S2 (single-column). Expected RMS force error from the exact sampling variances (lines) and
 sampled RMS errors for H2 with qiskit-aer (markers, 16th-84th percentile bootstrap error bars)."""
 import json, os, numpy as onp
 import matplotlib; matplotlib.use("Agg")

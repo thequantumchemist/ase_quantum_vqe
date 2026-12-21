@@ -13,3 +13,11 @@ def load_run(name):
     d = {k: z[k].tolist() for k in z.files if k != "meta"}
     d.update(json.loads(str(z["meta"])))
     return d
+
+
+def h3p_files(prefix):
+    """Files h3p_<prefix>_s<seed>.npz written by h3p_md.py, sorted by seed: those in the working
+    directory if present, otherwise the archived copies in ../data/md/h3p/."""
+    import glob
+    files = glob.glob(f"h3p_{prefix}_s*.npz") or glob.glob(os.path.join(_DATA, "h3p", f"h3p_{prefix}_s*.npz"))
+    return sorted(files, key=lambda f: int(f.rsplit("_s", 1)[-1][:-4]))

@@ -11,6 +11,26 @@ permissions:
 
 jobs:
   test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - name: Install
+        run: |
+          uv venv --python ${{ matrix.python }}
+          uv pip install -e ".[all]"
+      - name: Unit tests
+        run: .venv/bin/python -m pytest -q tests -m "not tutorial"
+
+  locked:
+    name: Pinned versions (requirements-lock.txt)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
@@ -20,6 +40,7 @@ jobs:
       - name: Install
         run: |
           uv venv --python 3.12
-          uv pip install -e ".[all]"
+          uv pip install -r requirements-lock.txt
+          uv pip install --no-deps -e .
       - name: Unit tests
         run: .venv/bin/python -m pytest -q tests -m "not tutorial"

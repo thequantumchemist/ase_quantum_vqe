@@ -19,7 +19,7 @@ one CPU core.
 Install everything for the tutorials with
 
 ```bash
-pip install "ase-quantum-vqe[all] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git@v1.2.0"
+pip install "ase-quantum-vqe[all]"
 ```
 
 All tutorials use the minimal STO-3G basis and small molecules, so that every VQE result can be

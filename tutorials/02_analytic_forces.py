@@ -1,7 +1,7 @@
 """
 Tutorial 2: finite-difference (Qiskit) versus analytic (PennyLane) forces (~1 min).
 
-    pip install "ase-quantum-vqe[pennylane] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
+    pip install "ase-quantum-vqe[pennylane]"
     python 02_analytic_forces.py
 """
 # --8<-- [start:imports]

@@ -5,7 +5,7 @@ ASE calculators that make energies, forces, and dipole moments from the variatio
 Existing ASE scripts for geometry optimization, minima hopping, vibrational and IR analysis, JEDI strain
 analysis, and molecular dynamics run on VQE by changing one line.
 
-![ase-quantum-vqe](docs/assets/banner.png)
+![ase-quantum-vqe](https://raw.githubusercontent.com/thequantumchemist/ase_quantum_vqe/main/docs/assets/banner.png)
 
 **Documentation, tutorials and manual: https://thequantumchemist.github.io/ase_quantum_vqe/**
 
@@ -19,21 +19,22 @@ analysis, and molecular dynamics run on VQE by changing one line.
 The package is installed as `ase-quantum-vqe` and imported as `ase_quantum_vqe`. It accompanies the
 Application Note *ase-quantum-vqe: Variational Quantum Eigensolver Forces for Atomistic Simulation Workflows*
 (W. Dononelli, submitted to J. Chem. Inf. Model.; earlier version: preprint arXiv:2602.02695). All scripts and
-data for its figures and tables, including the Supporting Information, are in [`paper/`](paper/).
+data for its figures and tables, including the Supporting Information, are in [`paper/`](https://github.com/thequantumchemist/ase_quantum_vqe/tree/main/paper).
 
 ---
 
 ## Installation
 
-PySCF is most reliable from conda; a fresh environment avoids conflicts with older Qiskit installations
-(Qiskit Nature currently requires Qiskit < 2.0).
+ase-quantum-vqe is available on [PyPI](https://pypi.org/project/ase-quantum-vqe/). A fresh environment
+avoids conflicts with older Qiskit installations (Qiskit Nature currently requires Qiskit < 2.0):
 
-    conda create -n ase-vqe python=3.12
-    conda activate ase-vqe
-    conda install -c conda-forge pyscf
-    pip install "ase-quantum-vqe[all] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git@v1.2.0"
+    python -m venv ase-vqe && source ase-vqe/bin/activate     # or: conda create -n ase-vqe python=3.12
+    pip install "ase-quantum-vqe[all]"           # latest release
+    pip install "ase-quantum-vqe[all]==1.2.0"    # version described in the paper
 
-Drop `@v1.2.0` to install the latest development version. In Python, the package is imported with an
+The extras `pennylane`, `aer`, `falcon` and `jedi` install the optional backends and tools separately, for
+example `pip install "ase-quantum-vqe[pennylane]"`. The development version is installed with
+`pip install "ase-quantum-vqe[all] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"`. In Python, the package is imported with an
 underscore:
 
 ```python
@@ -141,8 +142,8 @@ very wrong forces, which heats the system; train on forces and set a force thres
 
 ## Changes in version 1.2.0
 
-* Distribution name `ase-quantum-vqe` (install with `pip install "ase-quantum-vqe[...] @ git+..."`); the
-  import name `ase_quantum_vqe` is unchanged, so existing scripts keep working.
+* Available on PyPI as `ase-quantum-vqe` (`pip install "ase-quantum-vqe[all]"`); the import name
+  `ase_quantum_vqe` is unchanged, so existing scripts keep working.
 * Python 3.13 supported and tested (the `[aer]` extra uses qiskit-aer 0.16 or 0.17 there, because 0.15 has
   no wheels for Python 3.13).
 * `requirements-lock.txt` with every dependency pinned; CI tests Python 3.12, 3.13, and the locked versions.

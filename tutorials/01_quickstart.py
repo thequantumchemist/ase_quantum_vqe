@@ -1,7 +1,7 @@
 """
 Tutorial 1: geometry and vibrational frequency of H2 with ADAPT-VQE (Qiskit, ~1 min).
 
-    pip install "ase-quantum-vqe @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
+    pip install "ase-quantum-vqe"
     python 01_quickstart.py
 """
 # --8<-- [start:imports]

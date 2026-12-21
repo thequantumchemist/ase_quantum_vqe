@@ -1,17 +1,22 @@
 ## Installation
 
-PySCF is most reliable from conda, and a fresh environment avoids conflicts with older Qiskit
-installations (Qiskit Nature currently requires Qiskit < 2.0):
+ase-quantum-vqe is available on [PyPI](https://pypi.org/project/ase-quantum-vqe/). A fresh environment
+avoids conflicts with older Qiskit installations (Qiskit Nature currently requires Qiskit < 2.0):
 
 ```bash
-conda create -n ase-vqe python=3.12
-conda activate ase-vqe
-conda install -c conda-forge pyscf
-pip install "ase-quantum-vqe[all] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git@v1.2.0"
+python -m venv ase-vqe && source ase-vqe/bin/activate   # or: conda create -n ase-vqe python=3.12
+pip install "ase-quantum-vqe[all]"           # latest release
+pip install "ase-quantum-vqe[all]==1.2.0"    # version described in the paper
 ```
 
-Drop `@v1.2.0` to install the latest development version. The package is installed as
-`ase-quantum-vqe` and imported as `ase_quantum_vqe`:
+The extras `pennylane`, `aer`, `falcon` and `jedi` install the optional backends and tools separately,
+for example `pip install "ase-quantum-vqe[pennylane]"`. The development version is installed with
+
+```bash
+pip install "ase-quantum-vqe[all] @ git+https://github.com/thequantumchemist/ase_quantum_vqe.git"
+```
+
+The package is installed as `ase-quantum-vqe` and imported as `ase_quantum_vqe`:
 
 ```python
 import ase_quantum_vqe
